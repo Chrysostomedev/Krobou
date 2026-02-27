@@ -1,65 +1,242 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function SplashPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "linear-gradient(160deg, #FDE8DF 0%, #F5EDE0 40%, #FBF7F2 100%)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0",
+        overflow: "hidden",
+        position: "relative",
+      }}
+    >
+      {/* Cercles décoratifs en arrière-plan */}
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          top: -80,
+          right: -80,
+          width: 280,
+          height: 280,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, #E8896A22, transparent 70%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          bottom: 80,
+          left: -60,
+          width: 200,
+          height: 200,
+          borderRadius: "50%",
+          background: "radial-gradient(circle, #6B1F2A15, transparent 70%)",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Zone haute — Branding */}
+      <div
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "60px 32px 32px",
+          textAlign: "center",
+          animation: "fadeInUp 0.6s ease both",
+        }}
+      >
+        {/* Logo */}
+        <div
+          style={{
+            width: 96,
+            height: 96,
+            borderRadius: 28,
+            background: "linear-gradient(135deg, #E8896A, #D4694A)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: 48,
+            marginBottom: 28,
+            boxShadow: "0 8px 32px rgba(232,137,106,0.40)",
+          }}
+        >
+          🦁
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* Nom de l'app */}
+        <h1
+          style={{
+            fontFamily: "'Playfair Display', Georgia, serif",
+            fontSize: "2.6rem",
+            fontWeight: 900,
+            color: "#4A2C1A",
+            marginBottom: 8,
+            letterSpacing: "-0.5px",
+          }}
+        >
+          Fanyi
+        </h1>
+
+        {/* Sous-titre */}
+        <p
+          style={{
+            fontFamily: "'DM Sans', sans-serif",
+            fontSize: "1rem",
+            color: "#8B6A58",
+            marginBottom: 4,
+            fontWeight: 400,
+          }}
+        >
+          La famille, unie et organisée
+        </p>
+
+        {/* Tag langue locale */}
+        <span
+          style={{
+            display: "inline-block",
+            background: "#FDE8DF",
+            color: "#D4694A",
+            fontSize: "0.75rem",
+            fontWeight: 600,
+            padding: "4px 14px",
+            borderRadius: 99,
+            border: "1px solid #F4B49A",
+            marginTop: 8,
+          }}
+        >
+          🌍 Famille · Village · Diaspora
+        </span>
+      </div>
+
+      {/* Illustration centrale */}
+      <div
+        style={{
+          width: "100%",
+          padding: "0 24px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+          animation: "fadeIn 0.7s ease 0.15s both",
+        }}
+      >
+        {/* 3 cartes feature */}
+        {[
+          {
+            icon: "💰",
+            titre: "Cotisations transparentes",
+            desc: "Chaque franc tracé, visible par tous",
+            couleur: "#E8896A",
+            bg: "#FDE8DF",
+          },
+          {
+            icon: "📋",
+            titre: "Réunions organisées",
+            desc: "Comptes-rendus et décisions suivis",
+            couleur: "#6B1F2A",
+            bg: "#F5E8EA",
+          },
+          {
+            icon: "🏗️",
+            titre: "Projets au village",
+            desc: "Avancement en photos et en temps réel",
+            couleur: "#2E7D52",
+            bg: "#E8F5EE",
+          },
+        ].map((f, i) => (
+          <div
+            key={i}
+            style={{
+              background: f.bg,
+              borderRadius: 16,
+              padding: "14px 18px",
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              border: `1px solid ${f.couleur}30`,
+              animationDelay: `${0.2 + i * 0.08}s`,
+            }}
+            className="animate-fade-in"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 12,
+                background: f.couleur + "22",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 22,
+                flexShrink: 0,
+              }}
+            >
+              {f.icon}
+            </div>
+            <div>
+              <div
+                style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontWeight: 700,
+                  fontSize: "0.9rem",
+                  color: "#3A1F10",
+                }}
+              >
+                {f.titre}
+              </div>
+              <div
+                style={{
+                  fontFamily: "'DM Sans', sans-serif",
+                  fontSize: "0.78rem",
+                  color: "#8B6A58",
+                  marginTop: 2,
+                }}
+              >
+                {f.desc}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Zone basse — CTA */}
+      <div
+        style={{
+          width: "100%",
+          padding: "32px 24px 48px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 12,
+          animation: "slideInBottom 0.5s ease 0.3s both",
+        }}
+      >
+        <Link href="/auth/login" style={{ width: "100%" }}>
+          <button className="btn-primary" style={{ fontSize: "1rem", fontWeight: 700 }}>
+            Commencer →
+          </button>
+        </Link>
+
+        <p
+          style={{
+            textAlign: "center",
+            fontSize: "0.75rem",
+            color: "#B89A88",
+            fontFamily: "'DM Sans', sans-serif",
+          }}
+        >
+          Connexion par numéro de téléphone · Gratuit
+        </p>
+      </div>
+    </main>
   );
 }
